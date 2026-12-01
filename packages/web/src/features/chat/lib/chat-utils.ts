@@ -6,6 +6,7 @@ import {
 } from '@activepieces/core-utils';
 import {
   ActionReceiptEvent,
+  BatchProgressData,
   BuildPlanEvent,
   BuildPlanStep,
   AgentHistoryMessage,
@@ -410,6 +411,25 @@ function extractReceiptsFromHistory(
   return receipts;
 }
 
+function extractBatchProgressFromHistory(
+  data: PersistedAgentMessage[] | AgentHistoryMessage[],
+): Record<string, BatchProgressData> {
+  const batches: Record<string, BatchProgressData> = {};
+  if (data.length === 0 || !isPersistedFormat(data)) return batches;
+  for (const msg of data) {
+    for (const part of msg.parts) {
+      if (
+        part.type === PersistedAgentPartType.BATCH_PROGRESS &&
+        part.toolCallId &&
+        part.data['done'] !== true
+      ) {
+        batches[part.toolCallId] = part.data as BatchProgressData;
+      }
+    }
+  }
+  return batches;
+}
+
 function extractImagesFromHistory(
   data: PersistedAgentMessage[] | AgentHistoryMessage[],
 ): Record<string, ImageGeneratedEvent> {
@@ -689,6 +709,7 @@ export const chatUtils = {
   mapHistoryToUIMessages,
   extractQuickRepliesFromHistory,
   extractReceiptsFromHistory,
+  extractBatchProgressFromHistory,
   extractImagesFromHistory,
   extractFilesFromHistory,
   extractBuildsFromHistory,
