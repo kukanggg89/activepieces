@@ -75,6 +75,7 @@ export const AssistantMessage = memo(function AssistantMessage({
   isLastMessage = false,
   onSendPrompt,
   replyCount,
+  chatBusy,
   chatFailed,
   claimedBuildIds = EMPTY_BUILD_IDS,
   isResumed = false,
@@ -86,6 +87,7 @@ export const AssistantMessage = memo(function AssistantMessage({
   isLastMessage?: boolean;
   onSendPrompt?: (text: string) => void | Promise<boolean>;
   replyCount?: number | undefined;
+  chatBusy?: boolean | undefined;
   chatFailed?: boolean | undefined;
   claimedBuildIds?: ReadonlySet<string>;
   isResumed?: boolean;
@@ -156,6 +158,7 @@ export const AssistantMessage = memo(function AssistantMessage({
             approveGate={approveGate}
             onSendPrompt={onSendPrompt}
             replyCount={replyCount}
+            chatBusy={chatBusy}
             chatFailed={chatFailed}
             isAccordionOpen={isAccordionOpen}
             setIsAccordionOpen={setIsAccordionOpen}
@@ -277,6 +280,7 @@ function MessageBlocks({
   approveGate,
   onSendPrompt,
   replyCount,
+  chatBusy,
   chatFailed,
   isAccordionOpen,
   setIsAccordionOpen,
@@ -289,6 +293,7 @@ function MessageBlocks({
   approveGate: (gateId: string, payload?: Record<string, unknown>) => void;
   onSendPrompt?: (text: string) => void | Promise<boolean>;
   replyCount?: number | undefined;
+  chatBusy?: boolean | undefined;
   chatFailed?: boolean | undefined;
   isAccordionOpen: boolean;
   setIsAccordionOpen: (open: boolean) => void;
@@ -516,6 +521,7 @@ function MessageBlocks({
                   buildId={block.buildId}
                   onSendPrompt={onSendPrompt}
                   replyCount={replyCount}
+                  chatBusy={chatBusy}
                   chatFailed={chatFailed}
                   isStreaming={isStreaming}
                   activityBlocks={children}
