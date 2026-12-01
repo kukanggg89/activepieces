@@ -85,7 +85,8 @@ export function ChatBottomBar({
 
   if (pendingActionPreview) {
     const toolCallId = pendingActionPreview.toolCallId;
-    dismissActiveCard = () => rejectGate(toolCallId);
+    dismissActiveCard = () =>
+      rejectGate(toolCallId, { restoreOnFailure: false });
     activeCard = (
       <ActionPreviewCard
         key={toolCallId}
