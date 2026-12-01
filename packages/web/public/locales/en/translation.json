@@ -1051,7 +1051,7 @@
   "Pick another model to continue": "Pick another model to continue",
   "Or tell me the work you want gone": "Or tell me the work you want gone",
   "Ask, build, or run a task...": "Ask, build, or run a task...",
-  "{actionDisplayName} · {count} items": "{actionDisplayName} · {count} items",
+  "{actionDisplayName} · {count, plural, =1 {1 item} other {# items}}": "{actionDisplayName} · {count, plural, =1 {1 item} other {# items}}",
   "Asked by {taskTitle}": "Asked by {taskTitle}",
   "Using: {connectionLabel}": "Using: {connectionLabel}",
   "Hide output": "Hide output",
@@ -4132,5 +4132,8 @@
   "1 hour ago": "1 hour ago",
   "{count} hours ago": "{count} hours ago",
   "Working": "Working",
-  "New response": "New response"
+  "New response": "New response",
+  "Show all": "Show all",
+  "Show more": "Show more",
+  "{shown} of {total} items": "{shown} of {total} items"
 }
