@@ -543,7 +543,7 @@ function parseSteps(value: unknown): BuildPlanStep[] | null {
   const steps: BuildPlanStep[] = [];
   for (const item of value) {
     if (!isObject(item)) return null;
-    const { id, label, status, error } = item;
+    const { id, label, status, error, flowName } = item;
     const validStatus = BUILD_PLAN_STEP_STATUSES.find((s) => s === status);
     if (typeof id !== 'string' || typeof label !== 'string' || !validStatus) {
       return null;
@@ -554,6 +554,10 @@ function parseSteps(value: unknown): BuildPlanStep[] | null {
       label,
       status: validStatus,
       ...spreadIfDefined('error', trimmedError || undefined),
+      ...spreadIfDefined(
+        'flowName',
+        typeof flowName === 'string' ? flowName : undefined,
+      ),
     });
   }
   return steps;
